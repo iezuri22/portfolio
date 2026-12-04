@@ -34,7 +34,9 @@ a{color:var(--acc)}
 .nav a:hover{color:var(--ink)}
 .nav a.on{background:var(--accbg);color:var(--acc);font-weight:600}
 .tbtn{flex:none;font:inherit;font-size:15px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:40px}
-.hero{padding:clamp(40px,6vw,72px) 0 34px}
+.hero{padding:clamp(40px,6vw,72px) 0 34px;display:flex;gap:32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero .lede{margin-bottom:0}
+.hero>.btn{flex:none}
 .role{font-size:17px;color:var(--soft);margin:0 0 10px;font-weight:500}
 .lede{font-size:21px;line-height:1.55;color:var(--ink);max-width:62ch;margin:18px 0 24px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -53,7 +55,7 @@ a{color:var(--acc)}
 .toc a span{color:var(--soft);font-size:16px}
 .toc a:hover b{color:var(--acc)}
 .proj{padding:56px 0;border-top:1px solid var(--line)}
-.toc+.proj{border-top:0}
+.hero+.proj{border-top:0}
 .kicker{font-size:15px;font-weight:600;color:var(--acc);margin:0 0 8px}
 .sum{font-size:19px;color:var(--soft);max-width:70ch;margin:12px 0 18px}
 .frame{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(20,24,40,.06);margin:24px 0 8px;max-width:1120px}
@@ -89,7 +91,7 @@ li{margin:6px 0}
 footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:700px){body{font-size:16px}.bar .me{display:none}.lede{font-size:18px}.split .frame{flex-basis:100%;max-width:280px}}
-@media print{.bar,.tbtn{display:none}body{background:#fff;font-size:14.5px}.hero{padding:0 0 18px}h1{font-size:32px}.lede{font-size:16px}.proj{padding:10px 0;break-before:page;border-top:0}.keep{break-inside:avoid}.frame{box-shadow:none;max-width:78%;margin:14px 0 4px}.stack{grid-template-columns:1fr 1fr;max-width:100%;gap:10px}.stack .frame{max-width:100%}.sum{font-size:15.5px;margin:8px 0 12px}.cap{margin:4px 0 10px;font-size:13.5px}li{margin:3px 0}.side{grid-template-columns:1.45fr 1fr;gap:18px;margin-top:12px}#interviewer .frame{max-width:100%}.how li{font-size:13px;margin:0 0 6px}.how h3{font-size:17px;margin-bottom:6px}#portal ul{font-size:13.5px;margin-bottom:10px}#portal li{margin:2px 0}#portal .sum{font-size:14.5px}#portal .fit{font-size:14.5px;padding:12px 16px}#portal h3{margin-top:4px;margin-bottom:4px}#portal .stack{grid-template-columns:1.25fr 1fr;align-items:start}#portal .frame.wide{max-width:100%}#portal .keep+.keep{margin-top:6px}#portal .flow{margin:14px 0 12px}#portal h2{font-size:28px}.flow{grid-template-columns:repeat(4,1fr);gap:10px}.flow li{padding:12px}.flow span{font-size:13px}.flow b{font-size:15px}.flow li:not(:last-child)::after{right:-10px;background:#fff}.fit{break-inside:avoid}.split{flex-wrap:nowrap;gap:22px}.split .frame{flex:0 0 190px}.split .body{flex:1 1 auto}.btn{min-height:0;padding:6px 12px;font-size:14px}@page{margin:14mm}}
+@media print{.bar,.tbtn{display:none}body{background:#fff;font-size:14.5px}.hero{padding:0 0 18px;flex-wrap:nowrap}h1{font-size:32px}.lede{font-size:16px}.proj{padding:10px 0;break-before:page;border-top:0}.hero+.proj{break-before:auto}.keep{break-inside:avoid}.frame{box-shadow:none;max-width:78%;margin:14px 0 4px}.stack{grid-template-columns:1fr 1fr;max-width:100%;gap:10px}.stack .frame{max-width:100%}.sum{font-size:15.5px;margin:8px 0 12px}.cap{margin:4px 0 10px;font-size:13.5px}li{margin:3px 0}.side{grid-template-columns:1.45fr 1fr;gap:18px;margin-top:12px}#interviewer .frame{max-width:100%}.how li{font-size:13px;margin:0 0 6px}.how h3{font-size:17px;margin-bottom:6px}#portal ul{font-size:13.5px;margin-bottom:10px}#portal li{margin:2px 0}#portal .sum{font-size:14.5px}#portal .fit{font-size:14.5px;padding:12px 16px}#portal h3{margin-top:4px;margin-bottom:4px}#portal .stack{grid-template-columns:1.25fr 1fr;align-items:start}#portal .frame.wide{max-width:100%}#portal .keep+.keep{margin-top:6px}#portal .flow{margin:14px 0 12px}#portal h2{font-size:28px}.flow{grid-template-columns:repeat(4,1fr);gap:10px}.flow li{padding:12px}.flow span{font-size:13px}.flow b{font-size:15px}.flow li:not(:last-child)::after{right:-10px;background:#fff}.fit{break-inside:avoid}.split{flex-wrap:nowrap;gap:22px}.split .frame{flex:0 0 190px}.split .body{flex:1 1 auto}.btn{min-height:0;padding:6px 12px;font-size:14px}@page{margin:14mm}}
 </style>
 <script>try{if(localStorage.getItem('ws-dark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -104,25 +106,14 @@ footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 
 <main class="wrap" id="top">
 <header class="hero">
+<div class="htext">
 <p class="role">CRM and AI consultant · Chicago</p>
 <h1>Ifeanyi Ezurike: work samples</h1>
 <p class="lede">I lead the CRM for a major U.S. city, with 15 departments and 2,000+ users, and I build AI tools: I write the spec, AI writes the code, and I test and ship. Here are a few pieces that relate to Customer Success Operations at Quantified.</p>
-<div class="btns">
-<a class="btn pri" href="https://iezuri22.github.io/portfolio/">Portfolio <span class="ar">↗</span></a>
-<a class="btn" href="https://pleasefollowup.app">Please Follow Up <span class="ar">↗</span></a>
 </div>
+<a class="btn pri" href="https://iezuri22.github.io/portfolio/">Portfolio <span class="ar">↗</span></a>
 </header>
 
-<nav class="toc" aria-label="Contents">
-<h2>Contents</h2>
-<ol>
-<li><a href="#interviewer"><b>An AI mock interviewer I built to practice</b><span>Voice interviewer, AI follow-ups, delivery scoring, debrief</span></a></li>
-<li><a href="#pfu"><b>Please Follow Up</b><span>An AI app that learns how I write from my edits</span></a></li>
-<li><a href="#platform"><b>Operations platform for a licensed home care agency</b><span>Configuration, compliance checks, integrations, testing</span></a></li>
-<li><a href="#portal"><b>From meeting notes to tracked tasks</b><span>Zoom to Notion to Smartsheet, with AI, reminders and live dashboards</span></a></li>
-<li><a href="#dayjob"><b>Day-job work</b><span>City CRM rollout, AI policy course, status reporting app</span></a></li>
-</ol>
-</nav>
 
 <section class="proj" id="interviewer">
 <div class="keep">
