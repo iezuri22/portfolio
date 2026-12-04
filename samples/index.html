@@ -62,6 +62,14 @@ a{color:var(--acc)}
 .split{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;margin-top:24px}
 .split .frame{flex:0 0 300px;margin:0}
 .split .body{flex:1 1 440px}
+.side{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:36px;align-items:start;margin-top:24px;max-width:1400px}
+.side .frame{margin:0;max-width:none}
+.how h3{margin-top:0}
+.how ul{margin:0;padding-left:20px}
+.how li{font-size:16.5px;margin:0 0 10px}
+.how b{font-weight:600}
+#interviewer .fit{margin-top:26px}
+@media(max-width:900px){.side{grid-template-columns:1fr;gap:20px}}
 .stack{display:grid;gap:16px;max-width:1120px;margin-top:24px}
 .stack .frame{margin:0}
 ul{margin:0 0 18px;padding-left:22px;max-width:80ch}
@@ -81,7 +89,7 @@ li{margin:6px 0}
 footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:700px){body{font-size:16px}.bar .me{display:none}.lede{font-size:18px}.split .frame{flex-basis:100%;max-width:280px}}
-@media print{.bar,.tbtn{display:none}body{background:#fff;font-size:14.5px}.hero{padding:0 0 18px}h1{font-size:32px}.lede{font-size:16px}.proj{padding:10px 0;break-before:page;border-top:0}.keep{break-inside:avoid}.frame{box-shadow:none;max-width:78%;margin:14px 0 4px}.stack{grid-template-columns:1fr 1fr;max-width:100%;gap:10px}.stack .frame{max-width:100%}.sum{font-size:15.5px;margin:8px 0 12px}.cap{margin:4px 0 10px}li{margin:3px 0}#interviewer .frame{max-width:64%}#portal ul{font-size:13.5px;margin-bottom:10px}#portal li{margin:2px 0}#portal .sum{font-size:14.5px}#portal .fit{font-size:14.5px;padding:12px 16px}#portal h3{margin-top:4px;margin-bottom:4px}#portal .stack{grid-template-columns:1.25fr 1fr;align-items:start}#portal .frame.wide{max-width:100%}#portal .keep+.keep{margin-top:6px}#portal .flow{margin:14px 0 12px}#portal h2{font-size:28px}.flow{grid-template-columns:repeat(4,1fr);gap:10px}.flow li{padding:12px}.flow span{font-size:13px}.flow b{font-size:15px}.flow li:not(:last-child)::after{right:-10px;background:#fff}.fit{break-inside:avoid}.split{flex-wrap:nowrap;gap:22px}.split .frame{flex:0 0 190px}.split .body{flex:1 1 auto}.btn{min-height:0;padding:6px 12px;font-size:14px}@page{margin:14mm}}
+@media print{.bar,.tbtn{display:none}body{background:#fff;font-size:14.5px}.hero{padding:0 0 18px}h1{font-size:32px}.lede{font-size:16px}.proj{padding:10px 0;break-before:page;border-top:0}.keep{break-inside:avoid}.frame{box-shadow:none;max-width:78%;margin:14px 0 4px}.stack{grid-template-columns:1fr 1fr;max-width:100%;gap:10px}.stack .frame{max-width:100%}.sum{font-size:15.5px;margin:8px 0 12px}.cap{margin:4px 0 10px}li{margin:3px 0}.side{grid-template-columns:1.45fr 1fr;gap:18px;margin-top:12px}#interviewer .frame{max-width:100%}.how li{font-size:13px;margin:0 0 6px}.how h3{font-size:17px;margin-bottom:6px}#portal ul{font-size:13.5px;margin-bottom:10px}#portal li{margin:2px 0}#portal .sum{font-size:14.5px}#portal .fit{font-size:14.5px;padding:12px 16px}#portal h3{margin-top:4px;margin-bottom:4px}#portal .stack{grid-template-columns:1.25fr 1fr;align-items:start}#portal .frame.wide{max-width:100%}#portal .keep+.keep{margin-top:6px}#portal .flow{margin:14px 0 12px}#portal h2{font-size:28px}.flow{grid-template-columns:repeat(4,1fr);gap:10px}.flow li{padding:12px}.flow span{font-size:13px}.flow b{font-size:15px}.flow li:not(:last-child)::after{right:-10px;background:#fff}.fit{break-inside:avoid}.split{flex-wrap:nowrap;gap:22px}.split .frame{flex:0 0 190px}.split .body{flex:1 1 auto}.btn{min-height:0;padding:6px 12px;font-size:14px}@page{margin:14mm}}
 </style>
 <script>try{if(localStorage.getItem('ws-dark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -123,17 +131,23 @@ footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 <h2>An AI mock interviewer I built to practice</h2>
 <p class="sum">A voice interviewer that asks questions like a video call, follows up when an answer is vague, scores delivery and gives a debrief at the end.</p>
 <div class="btns"><a class="btn" href="https://iezuri22.github.io/team-board/interview.html">Open the mock interviewer <span class="ar">↗</span></a></div>
-<div class="frame"><img src="interviewer.jpg" alt="Mock interview screen: an animated interviewer on a video call asks, Tell me about a time you pushed back on a request from a senior leader. Below it, a live audio level trace shows it is listening."></div>
+<div class="side">
+<div class="shot"><div class="frame"><img src="interviewer.jpg" alt="Mock interview screen: an animated interviewer on a video call asks, Tell me about a time you pushed back on a request from a senior leader. Below it, a live audio level trace shows it is listening."></div>
 <p class="cap">A live session. The interviewer asks out loud, listens, and the trace shows my voice.</p>
 </div>
-<h3>What it does</h3>
+<div class="how">
+<h3>How it works</h3>
 <ul>
-<li>A realistic voice and an animated interviewer ask each question, like a video call.</li>
-<li>After each answer, an AI reads what I said and decides whether to ask a follow-up when the answer is vague.</li>
-<li>It measures delivery on every answer: pace, filler words, long pauses, pitch variety and length.</li>
-<li>At the end, a debrief reviews the whole interview: what landed, what to fix first, and a tighter version of each answer to say next time. A progress view tracks the trends across sessions.</li>
-<li>A study guide holds the model answers. I can edit them, have AI polish them, and practice any single question again.</li>
+<li><b>Voice:</b> Deepgram Aura 2 text-to-speech on Cloudflare Workers AI</li>
+<li><b>Transcription:</b> Web Speech API in the browser</li>
+<li><b>Follow-ups:</b> an LLM reads each answer and probes when it's vague</li>
+<li><b>Delivery metrics:</b> words per minute, fillers, pauses over 2s, pitch variety in semitones (Web Audio API)</li>
+<li><b>Debrief:</b> scores each answer and writes a tighter version</li>
+<li><b>Stack:</b> Cloudflare Workers, Claude API, Deepgram</li>
 </ul>
+</div>
+</div>
+</div>
 <div class="fit"><b>Why it's relevant:</b> it's a small version of practice, scoring and coaching. Building it meant testing the AI's behavior over and over: whether its follow-ups were fair, and whether its feedback matched what a good answer sounds like.</div>
 </section>
 
