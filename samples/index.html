@@ -58,7 +58,7 @@ a{color:var(--acc)}
 .sum{font-size:19px;color:var(--soft);max-width:70ch;margin:12px 0 18px}
 .frame{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(20,24,40,.06);margin:24px 0 8px;max-width:1120px}
 .frame.wide{max-width:1240px}.frame img{display:block;width:100%;height:auto;border-radius:8px}
-.cap{font-size:15px;color:var(--faint);margin:6px 0 22px}
+.cap{font-size:17px;line-height:1.5;color:var(--soft);margin:10px 0 24px;max-width:80ch}
 .split{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;margin-top:24px}
 .split .frame{flex:0 0 300px;margin:0}
 .split .body{flex:1 1 440px}
@@ -89,7 +89,7 @@ li{margin:6px 0}
 footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:700px){body{font-size:16px}.bar .me{display:none}.lede{font-size:18px}.split .frame{flex-basis:100%;max-width:280px}}
-@media print{.bar,.tbtn{display:none}body{background:#fff;font-size:14.5px}.hero{padding:0 0 18px}h1{font-size:32px}.lede{font-size:16px}.proj{padding:10px 0;break-before:page;border-top:0}.keep{break-inside:avoid}.frame{box-shadow:none;max-width:78%;margin:14px 0 4px}.stack{grid-template-columns:1fr 1fr;max-width:100%;gap:10px}.stack .frame{max-width:100%}.sum{font-size:15.5px;margin:8px 0 12px}.cap{margin:4px 0 10px}li{margin:3px 0}.side{grid-template-columns:1.45fr 1fr;gap:18px;margin-top:12px}#interviewer .frame{max-width:100%}.how li{font-size:13px;margin:0 0 6px}.how h3{font-size:17px;margin-bottom:6px}#portal ul{font-size:13.5px;margin-bottom:10px}#portal li{margin:2px 0}#portal .sum{font-size:14.5px}#portal .fit{font-size:14.5px;padding:12px 16px}#portal h3{margin-top:4px;margin-bottom:4px}#portal .stack{grid-template-columns:1.25fr 1fr;align-items:start}#portal .frame.wide{max-width:100%}#portal .keep+.keep{margin-top:6px}#portal .flow{margin:14px 0 12px}#portal h2{font-size:28px}.flow{grid-template-columns:repeat(4,1fr);gap:10px}.flow li{padding:12px}.flow span{font-size:13px}.flow b{font-size:15px}.flow li:not(:last-child)::after{right:-10px;background:#fff}.fit{break-inside:avoid}.split{flex-wrap:nowrap;gap:22px}.split .frame{flex:0 0 190px}.split .body{flex:1 1 auto}.btn{min-height:0;padding:6px 12px;font-size:14px}@page{margin:14mm}}
+@media print{.bar,.tbtn{display:none}body{background:#fff;font-size:14.5px}.hero{padding:0 0 18px}h1{font-size:32px}.lede{font-size:16px}.proj{padding:10px 0;break-before:page;border-top:0}.keep{break-inside:avoid}.frame{box-shadow:none;max-width:78%;margin:14px 0 4px}.stack{grid-template-columns:1fr 1fr;max-width:100%;gap:10px}.stack .frame{max-width:100%}.sum{font-size:15.5px;margin:8px 0 12px}.cap{margin:4px 0 10px;font-size:13.5px}li{margin:3px 0}.side{grid-template-columns:1.45fr 1fr;gap:18px;margin-top:12px}#interviewer .frame{max-width:100%}.how li{font-size:13px;margin:0 0 6px}.how h3{font-size:17px;margin-bottom:6px}#portal ul{font-size:13.5px;margin-bottom:10px}#portal li{margin:2px 0}#portal .sum{font-size:14.5px}#portal .fit{font-size:14.5px;padding:12px 16px}#portal h3{margin-top:4px;margin-bottom:4px}#portal .stack{grid-template-columns:1.25fr 1fr;align-items:start}#portal .frame.wide{max-width:100%}#portal .keep+.keep{margin-top:6px}#portal .flow{margin:14px 0 12px}#portal h2{font-size:28px}.flow{grid-template-columns:repeat(4,1fr);gap:10px}.flow li{padding:12px}.flow span{font-size:13px}.flow b{font-size:15px}.flow li:not(:last-child)::after{right:-10px;background:#fff}.fit{break-inside:avoid}.split{flex-wrap:nowrap;gap:22px}.split .frame{flex:0 0 190px}.split .body{flex:1 1 auto}.btn{min-height:0;padding:6px 12px;font-size:14px}@page{margin:14mm}}
 </style>
 <script>try{if(localStorage.getItem('ws-dark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -109,7 +109,6 @@ footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 <p class="lede">I lead the CRM for a major U.S. city, with 15 departments and 2,000+ users, and I build AI tools: I write the spec, AI writes the code, and I test and ship. Here are a few pieces that relate to Customer Success Operations at Quantified.</p>
 <div class="btns">
 <a class="btn pri" href="https://iezuri22.github.io/portfolio/">Portfolio <span class="ar">↗</span></a>
-<a class="btn" href="https://iezuri22.github.io/team-board/interview.html">AI mock interviewer <span class="ar">↗</span></a>
 <a class="btn" href="https://pleasefollowup.app">Please Follow Up <span class="ar">↗</span></a>
 </div>
 </header>
@@ -130,7 +129,6 @@ footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 <p class="kicker">AI practice and coaching</p>
 <h2>An AI mock interviewer I built to practice</h2>
 <p class="sum">A voice interviewer that asks questions like a video call, follows up when an answer is vague, scores delivery and gives a debrief at the end.</p>
-<div class="btns"><a class="btn" href="https://iezuri22.github.io/team-board/interview.html">Open the mock interviewer <span class="ar">↗</span></a></div>
 <div class="side">
 <div class="shot"><div class="frame"><img src="interviewer.jpg" alt="Mock interview screen: an animated interviewer on a video call asks, Tell me about a time you pushed back on a request from a senior leader. Below it, a live audio level trace shows it is listening."></div>
 <p class="cap">A live session. The interviewer asks out loud, listens, and the trace shows my voice.</p>
