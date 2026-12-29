@@ -457,39 +457,111 @@ footer{border-top:0}
 .cell.teal p,.cell.teal .stack{color:#1d3a33}.cell.teal h3{color:#111316}
 :root.dark .cell.teal{background:#17332c}:root.dark .cell.teal h3{color:var(--fg)}:root.dark .cell.teal p,:root.dark .cell.teal .stack{color:#a9c9c0}
 .cell.wash{background:var(--tint)}
+/* 2026-12-29: skim pass. Short lines, larger; detail sits behind clicks */
+.cell h3{font-size:21px}.cell p,.build p,.apps-more p,.ai-group p,.sk-groups p{font-size:17px;line-height:1.45}
+.cell.img.r-2{aspect-ratio:auto;min-height:400px}
+.cell.img.r-2 img{position:absolute;inset:0;object-position:left top}
+.cell{min-height:150px}
+.cell.r-2{min-height:400px}
+.step p{font-size:16.5px;line-height:1.45}
+.more{margin-top:36px;border-bottom:1px solid var(--line)}
+.more .steps{margin:12px 0 20px}.more .builds{padding:8px 0 20px;gap:32px 64px}
+#enterprise .builds{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}
+#enterprise .build h3{font-size:19px}
+.ai-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:28px}
+.ai-row .ai-group{border:0;padding:0}.ai-group h3{font-size:21px}
+#about .statement{font-size:clamp(23px,2.4vw,32px);line-height:1.35;letter-spacing:-.02em;font-weight:500;margin-top:18px;max-width:44ch}
+#about .statement em{font-style:normal;color:var(--accent)}
+#about .about-more{max-width:none}
+.sk-groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin-top:28px}
+.sk-groups h3{font-size:19px}
+@media (max-width:1023px){.cell.img.r-2{min-height:0;aspect-ratio:2/1}.cell.last{grid-column:span 6}#enterprise .builds,.sk-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .cell.last{grid-column:auto}.cell{min-height:0;padding:18px 20px;gap:4px}.bento{gap:10px}.cell.img.r-2{min-height:0;aspect-ratio:2/1;padding:0}
+  .ai-row,.sk-groups{grid-template-columns:1fr;gap:22px}
+  #enterprise .builds{grid-template-columns:1fr;gap:20px}
+}
+/* 2026-12-29: contents sidebar, hiring-manager order */
+.side{position:fixed;inset:0 auto 0 0;width:236px;padding:30px 20px 26px 28px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg);overflow-y:auto;z-index:20}
+.side .name{font-weight:650;font-size:18px;letter-spacing:-.015em;text-decoration:none}
+.toc{list-style:none;margin:0;padding:0}
+.side .toc{margin-top:28px}
+.toc a{display:block;padding:8px 0 8px 14px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none;font-size:16px;line-height:1.35;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--fg)}
+.toc a[aria-current]{color:var(--fg);font-weight:600;border-color:var(--accent)}
+.side-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:6px}
+.side-foot .btn{padding:10px 18px;margin-right:8px}
+.ic{display:grid;place-items:center;width:40px;height:40px;color:var(--fg)}
+.ic .bi{width:20px;height:20px}.ic:hover{color:var(--accent)}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:calc(100% + 10px);width:236px;padding:14px 16px;background:var(--raise);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.wrap{padding-inline:44px}
+section{scroll-margin-top:0;padding-block:64px}
+#results{padding-block:52px 56px}
+@media (min-width:1100px){.nav{display:none}main,footer{margin-left:236px}.hero{margin-top:0;padding-top:52px}.show{height:clamp(360px,29vw,470px)}}
+@media (max-width:1099px){.side{display:none}section{scroll-margin-top:64px}}
+@media (max-width:1360px){.dock{flex-direction:column;align-items:flex-start;gap:18px}}
+@media (max-width:767px){.wrap{padding-inline:16px}section,#results{padding-block:44px}.hero .ctas{gap:8px}.hero .ctas .btn{padding:11px 14px}.hero .ctas .btn:last-child{display:none}}
+.hero h1{font-size:clamp(33px,3.4vw,50px)}
+.numbers{margin:28px 0 0}
+.numbers b{font-size:clamp(38px,4vw,58px)}
+.numbers span{font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt,.psr dt{font-size:15px;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.01em;max-width:22ch}
+.jobs{list-style:none;margin:20px 0 0;padding:0}
+.job{display:grid;grid-template-columns:128px minmax(0,4fr) minmax(0,6fr);gap:32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.job .when{font-size:15.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.job h3{font-size:20px;letter-spacing:-.015em}
+.job .org{display:block;font-size:15.5px;color:var(--muted);margin-top:3px}
+.job p{font-size:17px;line-height:1.45}
+#resume{margin-top:28px;scroll-margin-top:120px}
+.psr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 44px;margin:22px 0 36px}
+.psr dd{margin:6px 0 0;font-size:19px;line-height:1.42;letter-spacing:-.01em}
+.psr div:last-child dt{color:var(--accent);font-weight:600}
+.psr div:last-child dd{font-weight:600}
+.client-head{margin-bottom:0}
+#skills .marquee{margin-top:40px}
+.certs{margin-top:32px}
+.pair{margin-bottom:36px}
+@media (max-width:1023px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:110px minmax(0,1fr);gap:6px 24px}.job p{grid-column:2}}
+@media (max-width:767px){.job{grid-template-columns:1fr;gap:4px}.job p{grid-column:1;margin-top:4px}.psr{grid-template-columns:1fr;gap:16px}.numbers{gap:24px 16px}.facts{gap:18px 16px}}
 </style>
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="name" href="#top">Ifeanyi Ezurike</a>
-    <a class="link" href="#client">Implementation</a>
-    <a class="link" href="#enterprise">CRM delivery</a>
-    <a class="link" href="#ai">AI</a>
-    <a class="link" href="#resume">Resume</a>
-    <a class="link" href="#about">About</a>
+<aside class="side">
+  <a class="name" href="#top">Ifeanyi Ezurike</a>
+  <nav aria-label="Contents"><ol class="toc"><li><a href="#top">Overview</a></li><li><a href="#results">Results</a></li><li><a href="#experience">Experience</a></li><li><a href="#enterprise">CRM rollout</a></li><li><a href="#client">Home care software</a></li><li><a href="#skills">Skills</a></li><li><a href="#ai">AI experience</a></li><li><a href="#apps">iPhone apps</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ol></nav>
+  <div class="side-foot">
+    <a class="btn btn-primary" href="Ifeanyi_Ezurike_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     <a class="ic" href="https://github.com/iezuri22" target="_blank" rel="noopener" aria-label="GitHub"><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
     <a class="ic" href="https://www.linkedin.com/in/ezurike" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-    <a class="btn btn-primary" href="#contact">Email me</a>
   </div>
-</nav>
+</aside>
+<div class="nav"><div class="wrap">
+  <a class="name" href="#top">Ifeanyi Ezurike</a>
+  <a class="ic" href="https://github.com/iezuri22" target="_blank" rel="noopener" aria-label="GitHub"><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  <a class="ic" href="https://www.linkedin.com/in/ezurike" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <details class="menu"><summary class="btn btn-primary">Contents</summary><nav aria-label="Contents"><ol class="toc"><li><a href="#top">Overview</a></li><li><a href="#results">Results</a></li><li><a href="#experience">Experience</a></li><li><a href="#enterprise">CRM rollout</a></li><li><a href="#client">Home care software</a></li><li><a href="#skills">Skills</a></li><li><a href="#ai">AI experience</a></li><li><a href="#apps">iPhone apps</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ol></nav></details>
+</div></div>
 
 <main id="top">
   <header class="hero" data-scene="all">
     <div class="wrap">
       <h1 class="rise">I'm Ifeanyi Ezurike. I build software and get people using it.</h1>
-      <p class="sub rise d1">Technical implementation consultant in Chicago, Salesforce Certified Administrator, and founder of <a href="https://vitaltouchcares.com" target="_blank" rel="noopener">VitalTouch Health Network</a>.</p>
+      <p class="sub rise d1">Technical implementation consultant in Chicago, Salesforce Certified Administrator, and founder of a home care agency, <a style="white-space:nowrap" href="https://vitaltouchcares.com" target="_blank" rel="noopener">VitalTouch Health Network</a>.</p>
       <div class="ctas rise d2">
         <a class="btn btn-primary" href="#contact">Email me</a>
+        <a class="btn btn-quiet" href="Ifeanyi_Ezurike_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a class="btn btn-quiet" href="https://github.com/iezuri22" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
         <a class="btn btn-quiet" href="https://www.linkedin.com/in/ezurike" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
       </div>
       <div class="dock rise d3">
-        <div class="tabs" role="group" aria-label="Choose a product to look at"><button type="button" class="tab" data-to="all" aria-pressed="true"><span class="mosaic"><img src="img/icon-event.webp" alt="" width="192" height="192"><img src="img/icon-ringleader.webp" alt="" width="192" height="192"><img src="img/icon-please.webp" alt="" width="192" height="192"><img src="img/icon-iby.webp" alt="" width="192" height="192"></span><span class="tl">All</span></button><button type="button" class="tab" data-to="vt" aria-pressed="false"><img src="img/icon-vt.webp" alt="" width="192" height="192"><span class="tl">VitalTouch</span></button><button type="button" class="tab" data-to="event" aria-pressed="false"><img src="img/icon-event.webp" alt="" width="192" height="192"><span class="tl">Event Shots</span></button><button type="button" class="tab" data-to="ring" aria-pressed="false"><img src="img/icon-ringleader.webp" alt="" width="192" height="192"><span class="tl">Ringleader</span></button><button type="button" class="tab" data-to="pfu" aria-pressed="false"><img src="img/icon-please.webp" alt="" width="192" height="192"><span class="tl">Please Follow-Up</span></button><button type="button" class="tab" data-to="iby" aria-pressed="false"><img src="img/icon-iby.webp" alt="" width="192" height="192"><span class="tl">Iby</span></button></div>
-        <div class="caps" aria-live="polite"><p class="cap on" data-scene="all">One operations platform and four App Store apps, all designed and built by me.</p><p class="cap" data-scene="vt">Runs my home care agency: hiring, compliance, visits, documents, phones and billing. <a href="#client">See how I built it</a></p><p class="cap" data-scene="event">Screenshot a flyer and it lands on your calendar. <a href="https://apps.apple.com/us/app/event-shots-flyer-to-calendar/id6830022758" target="_blank" rel="noopener">Open in the App Store</a></p><p class="cap" data-scene="ring">Turns the meetings on your calendar into real iPhone alarms. <a href="https://apps.apple.com/us/app/ringleader-meeting-alarms/id6820398709" target="_blank" rel="noopener">Open in the App Store</a></p><p class="cap" data-scene="pfu">Scan a business card and it drafts the follow-up in your voice. <a href="https://apps.apple.com/us/app/please-follow-up/id6804922107" target="_blank" rel="noopener">Open in the App Store</a></p><p class="cap" data-scene="iby">Meals, workouts and habits, with a coach you can text. <a href="https://apps.apple.com/us/app/iby-meals-workouts-habits/id6818655925" target="_blank" rel="noopener">Open in the App Store</a></p></div>
+        <div class="tabs" role="group" aria-label="Choose a product to look at"><button type="button" class="tab" data-to="all" aria-pressed="true"><span class="mosaic"><img src="img/icon-event.webp" alt="" width="192" height="192"><img src="img/icon-ringleader.webp" alt="" width="192" height="192"><img src="img/icon-please.webp" alt="" width="192" height="192"><img src="img/icon-iby.webp" alt="" width="192" height="192"></span><span class="tl">All</span></button><button type="button" class="tab" data-to="vt" aria-pressed="false"><img src="img/icon-vt.webp" alt="" width="192" height="192"><span class="tl">Home care software</span></button><button type="button" class="tab" data-to="event" aria-pressed="false"><img src="img/icon-event.webp" alt="" width="192" height="192"><span class="tl">Event Shots</span></button><button type="button" class="tab" data-to="ring" aria-pressed="false"><img src="img/icon-ringleader.webp" alt="" width="192" height="192"><span class="tl">Ringleader</span></button><button type="button" class="tab" data-to="pfu" aria-pressed="false"><img src="img/icon-please.webp" alt="" width="192" height="192"><span class="tl">Please Follow-Up</span></button><button type="button" class="tab" data-to="iby" aria-pressed="false"><img src="img/icon-iby.webp" alt="" width="192" height="192"><span class="tl">Iby</span></button></div>
+        <div class="caps" aria-live="polite"><p class="cap on" data-scene="all">I designed and built all five of these.</p><p class="cap" data-scene="vt">Runs my home care agency: hiring, compliance, visits, documents, phones and billing. <a href="#client">See how I built it</a></p><p class="cap" data-scene="event">Screenshot a flyer and it lands on your calendar. <a href="https://apps.apple.com/us/app/event-shots-flyer-to-calendar/id6830022758" target="_blank" rel="noopener">Open in the App Store</a></p><p class="cap" data-scene="ring">Turns the meetings on your calendar into real iPhone alarms. <a href="https://apps.apple.com/us/app/ringleader-meeting-alarms/id6820398709" target="_blank" rel="noopener">Open in the App Store</a></p><p class="cap" data-scene="pfu">Scan a business card and it drafts the follow-up in your voice. <a href="https://apps.apple.com/us/app/please-follow-up/id6804922107" target="_blank" rel="noopener">Open in the App Store</a></p><p class="cap" data-scene="iby">Meals, workouts and habits, with a coach you can text. <a href="https://apps.apple.com/us/app/iby-meals-workouts-habits/id6818655925" target="_blank" rel="noopener">Open in the App Store</a></p></div>
       </div>
       <div class="show" id="show">
         <div class="scene all on" data-scene="all">
-          <img class="web" src="img/vt-dash.webp" alt="VitalTouch operations platform dashboard" width="1800" height="664">
+          <img class="web" src="img/vt-dash.webp" alt="Home care software dashboard" width="1800" height="664">
           <img class="ph a1" src="img/app-event-2.webp" alt="Event Shots plans screen" width="560" height="1215"><img class="ph a2" src="img/app-ring-1.webp" alt="Ringleader today screen" width="560" height="1215"><img class="ph a3" src="img/app-iby-4.webp" alt="Iby workouts screen" width="560" height="1215"><img class="ph a4" src="img/app-pfu-2.webp" alt="Please Follow-Up suggested message" width="560" height="1215">
         </div>
         <div class="scene duo" data-scene="vt">
@@ -504,128 +576,117 @@ footer{border-top:0}
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="numbers band">
-      <div><b data-count="168">168</b><span>screens live in production</span></div>
-      <div><b data-count="186">186</b><span>API endpoints and integrations</span></div>
-      <div><b data-count="15">15</b><span>departments on one CRM</span></div>
-      <div><b data-count="2000" data-suffix="+">2,000+</b><span>users trained and live</span></div>
-    </div>
-  </div>
-
-  <div class="logos">
+  <section id="results">
     <div class="wrap">
-      <p class="cap">Platforms I build and deliver on</p>
-      <div class="marquee" aria-label="Platforms"><div class="track"><svg aria-label="Salesforce" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/></svg><svg aria-label="SharePoint" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 13.5q0 1.242-.475 2.332-.474 1.09-1.289 1.904-.814.815-1.904 1.29-1.09.474-2.332.474-.762 0-1.523-.2-.106.997-.557 1.858-.451.862-1.154 1.494-.704.633-1.606.99-.902.358-1.91.358-1.09 0-2.045-.416-.955-.416-1.664-1.125-.709-.709-1.125-1.664Q6 19.84 6 18.75q0-.188.018-.375.017-.188.04-.375H.997q-.41 0-.703-.293T0 17.004V6.996q0-.41.293-.703T.996 6h3.54q.14-1.277.726-2.373.586-1.096 1.488-1.904Q7.652.914 8.807.457 9.96 0 11.25 0q1.395 0 2.625.533T16.02 1.98q.914.915 1.447 2.145T18 6.75q0 .188-.012.375-.011.188-.035.375 1.242 0 2.344.469 1.101.468 1.928 1.277.826.809 1.3 1.904Q24 12.246 24 13.5zm-12.75-12q-.973 0-1.857.34-.885.34-1.577.943-.691.604-1.154 1.43Q6.2 5.039 6.06 6h4.945q.41 0 .703.293t.293.703v4.945l.21-.035q.212-.75.61-1.424.399-.673.944-1.218.545-.545 1.213-.944.668-.398 1.43-.61.093-.503.093-.96 0-1.09-.416-2.045-.416-.955-1.125-1.664-.709-.709-1.664-1.125Q12.34 1.5 11.25 1.5zM6.117 15.902q.54 0 1.06-.111.522-.111.932-.37.41-.257.662-.679.252-.422.252-1.055 0-.632-.263-1.054-.264-.422-.662-.703-.399-.282-.856-.463l-.855-.34q-.399-.158-.662-.334-.264-.176-.264-.445 0-.2.14-.323.141-.123.335-.193.193-.07.404-.094.21-.023.351-.023.598 0 1.055.152.457.153.95.457V8.543q-.282-.082-.522-.14-.24-.06-.475-.1-.234-.041-.486-.059-.252-.017-.557-.017-.515 0-1.054.117-.54.117-.979.375-.44.258-.715.68-.275.421-.275 1.03 0 .598.263.997.264.398.663.68.398.28.855.474l.856.363q.398.17.662.358.263.187.263.457 0 .222-.123.351-.123.13-.31.2-.188.07-.393.087-.205.018-.369.018-.703 0-1.248-.234-.545-.235-1.107-.621v1.875q1.195.468 2.472.468zM11.25 22.5q.773 0 1.453-.293t1.19-.803q.51-.51.808-1.195.299-.686.299-1.459 0-.668-.223-1.277-.222-.61-.62-1.096-.4-.486-.95-.826-.55-.34-1.207-.48v1.933q0 .41-.293.703t-.703.293H7.57q-.07.375-.07.75 0 .773.293 1.459t.803 1.195q.51.51 1.195.803.686.293 1.459.293zM18 18q.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752 0-.926-.352-1.746-.351-.82-.966-1.436-.616-.615-1.436-.966Q18.926 9 18 9t-1.74.357q-.815.358-1.43.973t-.973 1.43q-.357.814-.357 1.74 0 .129.006.258t.017.258q.551.27 1.02.65t.838.855q.369.475.627 1.026.258.55.387 1.148Q17.18 18 18 18Z"/></svg><svg aria-label="Microsoft Azure" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg><svg aria-label="Outlook" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.88 12.04q0 .45-.11.87-.1.41-.33.74-.22.33-.58.52-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55-.22-.33-.33-.75-.1-.42-.1-.86t.1-.87q.1-.43.34-.76.22-.34.59-.54.36-.2.87-.2t.86.2q.35.21.57.55.22.34.31.77.1.43.1.88zM24 12v9.38q0 .46-.33.8-.33.32-.8.32H7.13q-.46 0-.8-.33-.32-.33-.32-.8V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.5V2.55q0-.44.3-.75.3-.3.75-.3h12.9q.44 0 .75.3.3.3.3.75V10.85l1.24.72h.01q.1.07.18.18.07.12.07.25zm-6-8.25v3h3v-3zm0 4.5v3h3v-3zm0 4.5v1.83l3.05-1.83zm-5.25-9v3h3.75v-3zm0 4.5v3h3.75v-3zm0 4.5v2.03l2.41 1.5 1.34-.8v-2.73zM9 3.75V6h2l.13.01.12.04v-2.3zM5.98 15.98q.9 0 1.6-.3.7-.32 1.19-.86.48-.55.73-1.28.25-.74.25-1.61 0-.83-.25-1.55-.24-.71-.71-1.24t-1.15-.83q-.68-.3-1.55-.3-.92 0-1.64.3-.71.3-1.2.85-.5.54-.75 1.3-.25.74-.25 1.63 0 .85.26 1.56.26.72.74 1.23.48.52 1.17.81.69.3 1.56.3zM7.5 21h12.39L12 16.08V17q0 .41-.3.7-.29.3-.7.3H7.5zm15-.13v-7.24l-5.9 3.54Z"/></svg><svg aria-label="Power BI" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></svg><svg aria-label="Power Automate" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m20.079 7.235 3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289l12.79-14.295ZM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058a.478.478 0 0 0-.039.039L6.916 21.197a.497.497 0 0 0-.127.333Zm8.356-19.06-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671h14.14Z"/></svg><svg aria-label="Twilio" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg><svg aria-label="Jira" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><svg aria-label="Notion" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><svg aria-label="Supabase" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg><svg aria-label="Vercel" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 1.608 12 20.784H0Z"/></svg><svg aria-label="App Store" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 13.5q0 1.242-.475 2.332-.474 1.09-1.289 1.904-.814.815-1.904 1.29-1.09.474-2.332.474-.762 0-1.523-.2-.106.997-.557 1.858-.451.862-1.154 1.494-.704.633-1.606.99-.902.358-1.91.358-1.09 0-2.045-.416-.955-.416-1.664-1.125-.709-.709-1.125-1.664Q6 19.84 6 18.75q0-.188.018-.375.017-.188.04-.375H.997q-.41 0-.703-.293T0 17.004V6.996q0-.41.293-.703T.996 6h3.54q.14-1.277.726-2.373.586-1.096 1.488-1.904Q7.652.914 8.807.457 9.96 0 11.25 0q1.395 0 2.625.533T16.02 1.98q.914.915 1.447 2.145T18 6.75q0 .188-.012.375-.011.188-.035.375 1.242 0 2.344.469 1.101.468 1.928 1.277.826.809 1.3 1.904Q24 12.246 24 13.5zm-12.75-12q-.973 0-1.857.34-.885.34-1.577.943-.691.604-1.154 1.43Q6.2 5.039 6.06 6h4.945q.41 0 .703.293t.293.703v4.945l.21-.035q.212-.75.61-1.424.399-.673.944-1.218.545-.545 1.213-.944.668-.398 1.43-.61.093-.503.093-.96 0-1.09-.416-2.045-.416-.955-1.125-1.664-.709-.709-1.664-1.125Q12.34 1.5 11.25 1.5zM6.117 15.902q.54 0 1.06-.111.522-.111.932-.37.41-.257.662-.679.252-.422.252-1.055 0-.632-.263-1.054-.264-.422-.662-.703-.399-.282-.856-.463l-.855-.34q-.399-.158-.662-.334-.264-.176-.264-.445 0-.2.14-.323.141-.123.335-.193.193-.07.404-.094.21-.023.351-.023.598 0 1.055.152.457.153.95.457V8.543q-.282-.082-.522-.14-.24-.06-.475-.1-.234-.041-.486-.059-.252-.017-.557-.017-.515 0-1.054.117-.54.117-.979.375-.44.258-.715.68-.275.421-.275 1.03 0 .598.263.997.264.398.663.68.398.28.855.474l.856.363q.398.17.662.358.263.187.263.457 0 .222-.123.351-.123.13-.31.2-.188.07-.393.087-.205.018-.369.018-.703 0-1.248-.234-.545-.235-1.107-.621v1.875q1.195.468 2.472.468zM11.25 22.5q.773 0 1.453-.293t1.19-.803q.51-.51.808-1.195.299-.686.299-1.459 0-.668-.223-1.277-.222-.61-.62-1.096-.4-.486-.95-.826-.55-.34-1.207-.48v1.933q0 .41-.293.703t-.703.293H7.57q-.07.375-.07.75 0 .773.293 1.459t.803 1.195q.51.51 1.195.803.686.293 1.459.293zM18 18q.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752 0-.926-.352-1.746-.351-.82-.966-1.436-.616-.615-1.436-.966Q18.926 9 18 9t-1.74.357q-.815.358-1.43.973t-.973 1.43q-.357.814-.357 1.74 0 .129.006.258t.017.258q.551.27 1.02.65t.838.855q.369.475.627 1.026.258.55.387 1.148Q17.18 18 18 18Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.88 12.04q0 .45-.11.87-.1.41-.33.74-.22.33-.58.52-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55-.22-.33-.33-.75-.1-.42-.1-.86t.1-.87q.1-.43.34-.76.22-.34.59-.54.36-.2.87-.2t.86.2q.35.21.57.55.22.34.31.77.1.43.1.88zM24 12v9.38q0 .46-.33.8-.33.32-.8.32H7.13q-.46 0-.8-.33-.32-.33-.32-.8V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.5V2.55q0-.44.3-.75.3-.3.75-.3h12.9q.44 0 .75.3.3.3.3.75V10.85l1.24.72h.01q.1.07.18.18.07.12.07.25zm-6-8.25v3h3v-3zm0 4.5v3h3v-3zm0 4.5v1.83l3.05-1.83zm-5.25-9v3h3.75v-3zm0 4.5v3h3.75v-3zm0 4.5v2.03l2.41 1.5 1.34-.8v-2.73zM9 3.75V6h2l.13.01.12.04v-2.3zM5.98 15.98q.9 0 1.6-.3.7-.32 1.19-.86.48-.55.73-1.28.25-.74.25-1.61 0-.83-.25-1.55-.24-.71-.71-1.24t-1.15-.83q-.68-.3-1.55-.3-.92 0-1.64.3-.71.3-1.2.85-.5.54-.75 1.3-.25.74-.25 1.63 0 .85.26 1.56.26.72.74 1.23.48.52 1.17.81.69.3 1.56.3zM7.5 21h12.39L12 16.08V17q0 .41-.3.7-.29.3-.7.3H7.5zm15-.13v-7.24l-5.9 3.54Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m20.079 7.235 3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289l12.79-14.295ZM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058a.478.478 0 0 0-.039.039L6.916 21.197a.497.497 0 0 0-.127.333Zm8.356-19.06-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671h14.14Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 1.608 12 20.784H0Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div></div>
+      <h2 class="sec-title">Results</h2>
+      <div class="numbers">
+        <div><b data-count="23" data-suffix="%">23%</b><span>rise in engagement after launch</span></div>
+        <div><b data-count="2000" data-suffix="+">2,000+</b><span>people trained on a new CRM</span></div>
+        <div><b data-count="200000" data-suffix="+">200,000+</b><span>records on one system</span></div>
+        <div><b data-count="15">15</b><span>departments moved to one CRM</span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Experience</dt><dd>7+ years in CRM and technology delivery</dd></div>
+        <div><dt>Certified</dt><dd>Salesforce Administrator and CAPM</dd></div>
+        <div><dt>Degree</dt><dd>BS Industrial Engineering, UIC</dd></div>
+        <div><dt>Based in</dt><dd>Chicago</dd></div>
+      </dl>
     </div>
-  </div>
+  </section>
 
-  <section id="client" class="ent">
+  <section id="experience" class="ent">
     <div class="wrap">
-      <div class="client-head">
-        <span class="client-tag">Implementation case study</span>
-        <h2 class="sec-title">VitalTouch operations platform</h2>
-        <p class="sec-lede"><a href="https://vitaltouchcares.com" target="_blank" rel="noopener">VitalTouch Health Network</a> is the licensed Illinois home care agency I founded in 2024. I scoped, designed and built the platform we run the business on, then launched it and trained our staff. Today it handles hiring, compliance, care visits, documents, phones and billing in one place, across 168 screens with a portal for every role.</p>
-      </div>
-      <div class="bento">
-        
-<div class="cell img desk c-4"><img src="img/vt-forms.webp" alt="VitalTouch Ops forms library with client intake and service agreement forms" loading="lazy" width="1800" height="903"></div>
-<div class="cell teal c-2"><h3>A portal for every role</h3><p>Caregivers sign documents, log visits and report incidents. Clients sign agreements and see their care plan. Case managers only see the clients they're authorized for.</p><p class="stack">Caregiver, client and caseworker portals</p></div>
-<div class="cell wash c-3"><h3>Documents that file themselves</h3><p>Every form and signed PDF lands in the right SharePoint folder automatically, and a nightly check flags anyone who's missing a required document.</p><div class="flow"><span>36 forms</span><i>&rarr;</i><span>Ops app</span><i>&rarr;</i><span>SharePoint</span></div></div>
-<div class="cell ink c-3"><h3>Built on tools they already use</h3><p>It connects to Microsoft 365 through Entra ID and Microsoft Graph, and sends email from the agency's own Outlook mailbox, but only after someone approves it.</p><p class="stack">Entra ID, Microsoft Graph, Outlook</p></div>
-<div class="cell c-2"><h3>A phone system that keeps up</h3><p>Calls ring the owner first and roll to an AI receptionist if no one picks up. Voicemails are transcribed, texts respect opt-outs, and every call is logged to the right record.</p><p class="stack">Twilio, Retell AI</p></div>
-<div class="cell c-2"><h3>Hiring and compliance</h3><p>Applicants apply, interview and sign their offers online, while state registry checks and monthly federal exclusion screening run in the background, all mapped to Illinois licensing rules.</p><p class="stack">IDPH Part 245, IDoA CCP</p></div>
-<div class="cell c-2"><h3>Training academy</h3><p>Staff complete the 24-hour state pre-service course, dementia training and their annual HIPAA refresher right in the platform, with quizzes and certificates along the way.</p><p class="stack">Courses, quizzes, certificates</p></div>
-<div class="cell c-6"><h3>The routine work runs itself</h3><p>Ten scheduled jobs handle care and authorization reminders, applicant follow-ups, nightly document checks, monthly exclusion screening, outgoing mail, marketing and SEO syncs, and tax deadlines. Invoices go straight to QuickBooks.</p></div>
-
-      </div>
-      <p class="vt-note">Screens from the live platform, shown without client data.</p>
-      <div class="hood">
-        <h3 class="sub-title">How I implemented it</h3>
-        <ol class="steps">
-          <li class="step"><h3>Discovery</h3><p>I started by mapping how the agency runs, from intake and hiring to care visits, billing and state filings, along with the Illinois rules it has to follow.</p></li>
-          <li class="step"><h3>Requirements</h3><p>Before building anything, I wrote the specs, designed the data model and mapped out exactly who should see what.</p></li>
-          <li class="step"><h3>Build</h3><p>I built it one module at a time on Next.js, TypeScript and Postgres, connecting Microsoft 365, Twilio and QuickBooks along the way.</p></li>
-          <li class="step"><h3>Test and launch</h3><p>Every screen got hands-on testing, backed by 28 automated test suites. Each module went live once the staff were ready for it.</p></li>
-          <li class="step"><h3>Train and support</h3><p>Each portal has built-in guides, staff learn in the training academy, and I keep working through requests from the people who use it every day.</p></li>
-        </ol>
-        <h3 class="sub-title">Under the hood</h3>
-        <p class="subtle">Here's how it's put together. I write the requirements and architecture, direct AI coding agents to build them, and personally review and test every screen and endpoint.</p>
-        <div class="hrows">
-<details class="hrow"><summary>Application</summary><div class="hbody"><p>A single Next.js and TypeScript codebase serves all 168 screens and 186 API routes, with a tailored experience for staff, caregivers, applicants, clients and case managers. It runs on Vercel.</p><div class="uses"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Vercel</span></div></div></details>
-<details class="hrow"><summary>Data model</summary><div class="hbody"><p>The Postgres database is designed around the agency's real-world records: people, clients, visits, documents, authorizations and invoices. Every change to it ships as a versioned migration.</p><div class="uses"><span>Postgres (Neon)</span><span>Drizzle ORM</span><span>SQL migrations</span></div></div></details>
-<details class="hrow"><summary>Identity and access</summary><div class="hbody"><p>Each kind of user has their own sign-in, with hashed passwords and email login codes. Role-based permissions decide what everyone can see, and public forms are rate-limited and protected from bots.</p><div class="uses"><span>NextAuth</span><span>Role-based access</span><span>Rate limiting</span><span>Cloudflare Turnstile</span></div></div></details>
-<details class="hrow"><summary>Document pipeline</summary><div class="hbody"><p>Forms generate their own branded PDFs, collect e-signatures, and file themselves into SharePoint through Microsoft Graph. A nightly job makes sure every required document is on file.</p><div class="uses"><span>pdf-lib</span><span>E-signatures</span><span>Microsoft Graph</span><span>SharePoint</span></div></div></details>
-<details class="hrow"><summary>Communications</summary><div class="hbody"><p>Calls, texts, voicemail and forwarding run through Twilio, with an AI receptionist as backup. Email goes out from the agency's Outlook mailbox after approval, and staff get push notifications.</p><div class="uses"><span>Twilio</span><span>Outlook via Graph</span><span>Resend</span><span>Web push</span></div></div></details>
-<details class="hrow"><summary>Integrations and webhooks</summary><div class="hbody"><p>Invoices sync to QuickBooks, and new leads from Google and Meta ads and Calendly bookings flow straight into the pipeline, ready for follow-up.</p><div class="uses"><span>QuickBooks</span><span>Webhooks</span><span>Calendly</span><span>Google and Meta leads</span></div></div></details>
-<details class="hrow"><summary>Compliance built in</summary><div class="hbody"><p>It follows Illinois licensing rules, with Health Care Worker Registry checks, monthly federal exclusion (LEIE) screening, and training hours and HIPAA refreshers tracked for every person.</p><div class="uses"><span>IDPH Part 245</span><span>IDoA CCP</span><span>LEIE</span><span>HIPAA</span></div></div></details>
-<details class="hrow"><summary>Quality</summary><div class="hbody"><p>28 automated test suites protect the rules that can't break, like who can see which client and when renewals are due. I also test every screen by hand before it ships.</p><div class="uses"><span>Vitest</span><span>UAT</span><span>Staged rollout</span></div></div></details>
-</div>
-      </div>
+      <h2 class="sec-title">Experience</h2>
+      <ol class="jobs">
+        <li class="job"><span class="when">2022 to now</span><div><h3>CRM Project Manager</h3><span class="org">Technology consulting firm</span></div><p>I lead a CRM rollout across 15 departments and turn what leaders need into working software.</p></li>
+        <li class="job"><span class="when">2024 to now</span><div><h3>Founder and CEO</h3><span class="org">VitalTouch Health Network</span></div><p>I started a licensed home care agency and built the software it runs on.</p></li>
+        <li class="job"><span class="when">2024 to now</span><div><h3>AI Consultant</h3><span class="org">Independent</span></div><p>I build internal tools and automations on Microsoft 365, web and iOS.</p></li>
+        <li class="job"><span class="when">2020 to 2022</span><div><h3>CRM Technical Support Analyst</h3><span class="org">Technology consulting firm</span></div><p>I fixed CRM data and integration issues and trained non-technical staff.</p></li>
+        <li class="job"><span class="when">2019 to 2020</span><div><h3>Census Data Analyst</h3><span class="org">Cook County</span></div><p>I oversaw funding and risk for 22 agencies.</p></li>
+      </ol>
+      <div class="ctas" id="resume"><a class="btn btn-primary" href="Ifeanyi_Ezurike_Resume.pdf" target="_blank" rel="noopener">Open the full resume</a></div>
     </div>
   </section>
 
   <section id="enterprise" class="ent">
     <div class="wrap">
-      <h2 class="sec-title">CRM delivery: a 15-department rollout</h2>
-      <p class="sec-lede">I lead CRM delivery for a large public agency. Together we moved 15 departments, more than 200,000 records and 2,000+ users off scattered tools and onto one system.</p>
-      <ol class="steps">
-        <li class="step"><h3>Discovery</h3><p>I sat down with leaders from all 15 departments to understand how each one worked and where their old tools were letting them down.</p></li>
-        <li class="step"><h3>Requirements</h3><p>Those conversations became user stories, acceptance criteria and compliance rules the developers could build from.</p></li>
-        <li class="step"><h3>Build and test</h3><p>I configured the CRM's forms, workflows and permissions, oversaw its integration with Salesforce, and tested everything with each department before go-live.</p></li>
-        <li class="step"><h3>Training</h3><p>Live demos, admin sessions, written guides and video walkthroughs got more than 2,000 people comfortable on the new system.</p></li>
-        <li class="step"><h3>Adoption</h3><p>We moved support to self-service intake so people got help faster, and engagement rose 23% after launch.</p></li>
-      </ol>
+      <h2 class="sec-title">CRM rollout for a large public agency</h2>
+      <dl class="psr"><div><dt>Problem</dt><dd>15 departments kept their work in scattered tools.</dd></div><div><dt>What I did</dt><dd>I led discovery, set up the CRM, tested it and trained 2,000+ people.</dd></div><div><dt>Result</dt><dd>Everyone works in one system, and engagement rose 23%.</dd></div></dl>
+      
       <h3 class="sub-title">Tools I built for the program</h3>
       <div class="pair">
-        <figure><img src="img/portal-tasks.webp" alt="Team task board synced with Smartsheet, shown with sample data" width="1400" height="665" loading="lazy"><figcaption>Task board that syncs both ways with Smartsheet.</figcaption></figure>
-        <figure><img src="img/portal-feed.webp" alt="Program status dashboard, shown with sample data" width="1030" height="760" loading="lazy"><figcaption>Live status page for a program. Both use sample data.</figcaption></figure>
+        <figure><img src="img/portal-tasks.webp" alt="Team task board synced with Smartsheet, shown with sample data" width="1400" height="665" loading="lazy"><figcaption>Task board, synced with Smartsheet (sample data)</figcaption></figure>
+        <figure><img src="img/portal-feed.webp" alt="Program status dashboard, shown with sample data" width="1030" height="760" loading="lazy"><figcaption>Live program status page (sample data)</figcaption></figure>
       </div>
       <div class="builds">
-         
-<div class="build"><h3>Status reporting platform</h3><p>Consultants file weekly updates, managers review them, and directors see the whole portfolio at a glance. People sign in with their Microsoft accounts, the data lives in SharePoint, and AI drafts the monthly delivery report.</p><div class="uses"><span>Entra ID SSO</span><span>SharePoint Lists</span><span>Microsoft Graph</span><span>Azure Functions</span><span>Claude API</span></div></div>
-<div class="build"><h3>Dashboards for 11 programs</h3><p>These replaced the manual status decks. Each program has its own private dashboard that refreshes from our Smartsheet task list throughout the day, with recent changes and meeting notes.</p><div class="uses"><span>Smartsheet API</span><span>GitHub Actions</span><span>Notion API</span></div></div>
-<div class="build"><h3>Training for 2,000+ users</h3><p>Live demos, admin training, written guides and video walkthroughs that helped 15 departments make the move from their old tools to the new CRM.</p><div class="uses"><span>Curriculum design</span><span>Video walkthroughs</span><span>UAT</span></div></div>
-<div class="build"><h3>Senior Services dashboards</h3><p>Supervisor and staff dashboards for priority deadlines and returned cases, refined after each working session with the team until they matched how people actually work.</p><div class="uses"><span>Requirements</span><span>Prototyping</span><span>Client workshops</span></div></div>
+        
+<div class="build"><h3>Status reporting</h3><p>AI drafts the monthly report from weekly updates.</p></div>
+<div class="build"><h3>Dashboards for 11 programs</h3><p>They replaced the manual status decks.</p></div>
+<div class="build"><h3>Training for 2,000+ users</h3><p>Live demos, guides and videos.</p></div>
+<div class="build"><h3>Dashboards for supervisors</h3><p>They show which cases are due soon or were sent back.</p></div>
 
+      </div>
+      <div class="more"><details class="hrow"><summary>The rollout, step by step</summary><div class="hbody"><ol class="steps">
+        <li class="step"><h3>Discovery</h3><p>I met with leaders from all 15 departments.</p></li><li class="step"><h3>Requirements</h3><p>I turned their needs into user stories.</p></li><li class="step"><h3>Build and test</h3><p>I configured the CRM and tested it with each team.</p></li><li class="step"><h3>Training</h3><p>I ran demos and wrote the guides.</p></li><li class="step"><h3>Adoption</h3><p>Engagement rose 23% after launch.</p></li>
+      </ol></div></details></div>
+    </div>
+  </section>
+
+  <section id="client" class="ent">
+    <div class="wrap">
+      <div class="client-head">
+                <h2 class="sec-title">Software that runs a home care agency</h2>
+        <dl class="psr"><div><dt>Problem</dt><dd>A home care agency has to juggle hiring, client visits, paperwork, phones and billing.</dd></div><div><dt>What I did</dt><dd>I designed, built and launched one system for all of it at <a href="https://vitaltouchcares.com" target="_blank" rel="noopener">VitalTouch Health Network</a>, the agency I founded.</dd></div><div><dt>Result</dt><dd>The agency runs on one system, and reminders, checks and billing happen automatically.</dd></div></dl>
+      </div>
+      <div class="bento">
+        
+<div class="cell img c-4 r-2"><img src="img/vt-forms.webp" alt="VitalTouch Ops forms library with client intake and service agreement forms" loading="lazy" width="1800" height="903"></div>
+<div class="cell teal c-2"><h3>A sign-in for everyone</h3><p>Staff, caregivers, clients and case managers each see only what they need.</p></div>
+<div class="cell c-2"><h3>Paperwork files itself</h3><p>Signed forms go straight to the right SharePoint folder.</p></div>
+<div class="cell c-2"><h3>Phones</h3><p>An AI receptionist answers when we can't.</p></div>
+<div class="cell c-2"><h3>Hiring</h3><p>Apply, interview and sign the offer online.</p></div>
+<div class="cell c-2"><h3>Training</h3><p>State courses, quizzes and certificates.</p></div>
+
+      </div>
+      <p class="vt-note">These screens are from the live system, without client data.</p>
+      <div class="more">
+        <details class="hrow"><summary>How I implemented it, step by step</summary><div class="hbody"><ol class="steps">
+          <li class="step"><h3>Discovery</h3><p>I started by mapping how the agency runs, from intake and hiring to care visits, billing and state filings, along with the Illinois rules it has to follow.</p></li>
+          <li class="step"><h3>Requirements</h3><p>Before building anything, I wrote the specs, designed the data model and mapped out exactly who should see what.</p></li>
+          <li class="step"><h3>Build</h3><p>I built it one module at a time on Next.js, TypeScript and Postgres, connecting Microsoft 365, Twilio and QuickBooks along the way.</p></li>
+          <li class="step"><h3>Test and launch</h3><p>Every screen got hands-on testing, backed by 28 automated test suites. Each module went live once the staff were ready for it.</p></li>
+          <li class="step"><h3>Train and support</h3><p>Each portal has built-in guides, staff learn in the training academy, and I keep working through requests from the people who use it every day.</p></li>
+        </ol></div></details>
+        <details class="hrow"><summary>Technical details</summary><div class="hbody"><div class="builds">
+<div class="build"><h3>Application</h3><p>A single Next.js and TypeScript codebase serves all 168 screens and 186 API routes, with a tailored experience for staff, caregivers, applicants, clients and case managers. It runs on Vercel.</p><div class="uses"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Vercel</span></div></div>
+<div class="build"><h3>Data model</h3><p>The Postgres database is designed around the agency's real-world records: people, clients, visits, documents, authorizations and invoices. Every change to it ships as a versioned migration.</p><div class="uses"><span>Postgres (Neon)</span><span>Drizzle ORM</span><span>SQL migrations</span></div></div>
+<div class="build"><h3>Identity and access</h3><p>Each kind of user has their own sign-in, with hashed passwords and email login codes. Role-based permissions decide what everyone can see, and public forms are rate-limited and protected from bots.</p><div class="uses"><span>NextAuth</span><span>Role-based access</span><span>Rate limiting</span><span>Cloudflare Turnstile</span></div></div>
+<div class="build"><h3>Document pipeline</h3><p>Forms generate their own branded PDFs, collect e-signatures, and file themselves into SharePoint through Microsoft Graph. A nightly job makes sure every required document is on file.</p><div class="uses"><span>pdf-lib</span><span>E-signatures</span><span>Microsoft Graph</span><span>SharePoint</span></div></div>
+<div class="build"><h3>Communications</h3><p>Calls, texts, voicemail and forwarding run through Twilio, with an AI receptionist as backup. Email goes out from the agency's Outlook mailbox after approval, and staff get push notifications.</p><div class="uses"><span>Twilio</span><span>Outlook via Graph</span><span>Resend</span><span>Web push</span></div></div>
+<div class="build"><h3>Integrations and webhooks</h3><p>Invoices sync to QuickBooks, and new leads from Google and Meta ads and Calendly bookings flow straight into the pipeline, ready for follow-up.</p><div class="uses"><span>QuickBooks</span><span>Webhooks</span><span>Calendly</span><span>Google and Meta leads</span></div></div>
+<div class="build"><h3>Compliance built in</h3><p>It follows Illinois licensing rules, with Health Care Worker Registry checks, monthly federal exclusion (LEIE) screening, and training hours and HIPAA refreshers tracked for every person.</p><div class="uses"><span>IDPH Part 245</span><span>IDoA CCP</span><span>LEIE</span><span>HIPAA</span></div></div>
+<div class="build"><h3>Quality</h3><p>28 automated test suites protect the rules that can't break, like who can see which client and when renewals are due. I also test every screen by hand before it ships.</p><div class="uses"><span>Vitest</span><span>UAT</span><span>Staged rollout</span></div></div>
+</div></div></details>
       </div>
     </div>
   </section>
 
-  <section id="ai" class="ent">
-    <div class="wrap ai">
-      <div class="ai-lead">
-        <h2 class="sec-title">How I use AI</h2>
-        <p class="statement">AI is part of how I work every day. I use it to build software faster, I build it into products where it genuinely saves people time, and I make sure a person always stays in control.</p>
-        <div class="ai-stats">
-          <div><b>168</b><span>screens shipped on one platform</span></div>
-          <div><b>4</b><span>apps on the App Store</span></div>
-        </div>
+  <section id="skills" class="ent skills-wrap">
+    <div class="wrap">
+      <h2 class="sec-title">Skills</h2>
+      <div class="sk-groups">
+        <div><h3>Implementation</h3><p>Discovery, requirements, UAT, rollout, training, Jira, Smartsheet</p></div><div><h3>CRM and data</h3><p>Salesforce, flows, permissions, integrations, SQL, dashboards</p></div><div><h3>Microsoft 365</h3><p>Entra ID, SharePoint, Graph, Teams, Power Automate, Power BI</p></div><div><h3>Software</h3><p>Next.js, TypeScript, Postgres, REST APIs, Twilio, iOS, Claude</p></div>
       </div>
-      <div class="ai-groups">
-        <div class="ai-group">
-          <h3>To build faster</h3>
-          <p>I write the requirements, direct AI coding agents to build them, then review and test every screen myself. It's how I shipped a full operations platform and four App Store apps on my own.</p>
-        </div>
-        <div class="ai-group">
-          <h3>Inside the products</h3>
-          <ul>
-            <li>Turns consultants' weekly updates into a monthly delivery report for directors.</li>
-            <li>Reads a business card and writes the follow-up in the sender's own voice, learned from their sent mail.</li>
-            <li>Turns meeting notes into tasks with owners and due dates.</li>
-            <li>Answers my agency's phone when I can't, and sends a summary of every call.</li>
-            <li>Sorts the inbox, flags what needs a reply and drafts one.</li>
-          </ul>
-        </div>
-        <div class="ai-group">
-          <h3>With guardrails</h3>
-          <ul>
-            <li>Nothing goes out without a person approving it. Drafts wait in a review queue with a daily cap.</li>
-            <li>Disclosures built in where the law requires them, like Illinois rules on AI in hiring.</li>
-            <li>A fast, low-cost model for sorting and a stronger one for writing, so costs stay predictable.</li>
-            <li>A plain fallback when the AI service is down, so the work never stops.</li>
-          </ul>
-        </div>
+      <div class="marquee" aria-label="Platforms"><div class="track"><svg aria-label="Salesforce" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/></svg><svg aria-label="SharePoint" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 13.5q0 1.242-.475 2.332-.474 1.09-1.289 1.904-.814.815-1.904 1.29-1.09.474-2.332.474-.762 0-1.523-.2-.106.997-.557 1.858-.451.862-1.154 1.494-.704.633-1.606.99-.902.358-1.91.358-1.09 0-2.045-.416-.955-.416-1.664-1.125-.709-.709-1.125-1.664Q6 19.84 6 18.75q0-.188.018-.375.017-.188.04-.375H.997q-.41 0-.703-.293T0 17.004V6.996q0-.41.293-.703T.996 6h3.54q.14-1.277.726-2.373.586-1.096 1.488-1.904Q7.652.914 8.807.457 9.96 0 11.25 0q1.395 0 2.625.533T16.02 1.98q.914.915 1.447 2.145T18 6.75q0 .188-.012.375-.011.188-.035.375 1.242 0 2.344.469 1.101.468 1.928 1.277.826.809 1.3 1.904Q24 12.246 24 13.5zm-12.75-12q-.973 0-1.857.34-.885.34-1.577.943-.691.604-1.154 1.43Q6.2 5.039 6.06 6h4.945q.41 0 .703.293t.293.703v4.945l.21-.035q.212-.75.61-1.424.399-.673.944-1.218.545-.545 1.213-.944.668-.398 1.43-.61.093-.503.093-.96 0-1.09-.416-2.045-.416-.955-1.125-1.664-.709-.709-1.664-1.125Q12.34 1.5 11.25 1.5zM6.117 15.902q.54 0 1.06-.111.522-.111.932-.37.41-.257.662-.679.252-.422.252-1.055 0-.632-.263-1.054-.264-.422-.662-.703-.399-.282-.856-.463l-.855-.34q-.399-.158-.662-.334-.264-.176-.264-.445 0-.2.14-.323.141-.123.335-.193.193-.07.404-.094.21-.023.351-.023.598 0 1.055.152.457.153.95.457V8.543q-.282-.082-.522-.14-.24-.06-.475-.1-.234-.041-.486-.059-.252-.017-.557-.017-.515 0-1.054.117-.54.117-.979.375-.44.258-.715.68-.275.421-.275 1.03 0 .598.263.997.264.398.663.68.398.28.855.474l.856.363q.398.17.662.358.263.187.263.457 0 .222-.123.351-.123.13-.31.2-.188.07-.393.087-.205.018-.369.018-.703 0-1.248-.234-.545-.235-1.107-.621v1.875q1.195.468 2.472.468zM11.25 22.5q.773 0 1.453-.293t1.19-.803q.51-.51.808-1.195.299-.686.299-1.459 0-.668-.223-1.277-.222-.61-.62-1.096-.4-.486-.95-.826-.55-.34-1.207-.48v1.933q0 .41-.293.703t-.703.293H7.57q-.07.375-.07.75 0 .773.293 1.459t.803 1.195q.51.51 1.195.803.686.293 1.459.293zM18 18q.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752 0-.926-.352-1.746-.351-.82-.966-1.436-.616-.615-1.436-.966Q18.926 9 18 9t-1.74.357q-.815.358-1.43.973t-.973 1.43q-.357.814-.357 1.74 0 .129.006.258t.017.258q.551.27 1.02.65t.838.855q.369.475.627 1.026.258.55.387 1.148Q17.18 18 18 18Z"/></svg><svg aria-label="Microsoft Azure" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg><svg aria-label="Outlook" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.88 12.04q0 .45-.11.87-.1.41-.33.74-.22.33-.58.52-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55-.22-.33-.33-.75-.1-.42-.1-.86t.1-.87q.1-.43.34-.76.22-.34.59-.54.36-.2.87-.2t.86.2q.35.21.57.55.22.34.31.77.1.43.1.88zM24 12v9.38q0 .46-.33.8-.33.32-.8.32H7.13q-.46 0-.8-.33-.32-.33-.32-.8V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.5V2.55q0-.44.3-.75.3-.3.75-.3h12.9q.44 0 .75.3.3.3.3.75V10.85l1.24.72h.01q.1.07.18.18.07.12.07.25zm-6-8.25v3h3v-3zm0 4.5v3h3v-3zm0 4.5v1.83l3.05-1.83zm-5.25-9v3h3.75v-3zm0 4.5v3h3.75v-3zm0 4.5v2.03l2.41 1.5 1.34-.8v-2.73zM9 3.75V6h2l.13.01.12.04v-2.3zM5.98 15.98q.9 0 1.6-.3.7-.32 1.19-.86.48-.55.73-1.28.25-.74.25-1.61 0-.83-.25-1.55-.24-.71-.71-1.24t-1.15-.83q-.68-.3-1.55-.3-.92 0-1.64.3-.71.3-1.2.85-.5.54-.75 1.3-.25.74-.25 1.63 0 .85.26 1.56.26.72.74 1.23.48.52 1.17.81.69.3 1.56.3zM7.5 21h12.39L12 16.08V17q0 .41-.3.7-.29.3-.7.3H7.5zm15-.13v-7.24l-5.9 3.54Z"/></svg><svg aria-label="Power BI" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></svg><svg aria-label="Power Automate" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m20.079 7.235 3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289l12.79-14.295ZM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058a.478.478 0 0 0-.039.039L6.916 21.197a.497.497 0 0 0-.127.333Zm8.356-19.06-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671h14.14Z"/></svg><svg aria-label="Twilio" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg><svg aria-label="Jira" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><svg aria-label="Notion" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><svg aria-label="Supabase" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg><svg aria-label="Vercel" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 1.608 12 20.784H0Z"/></svg><svg aria-label="App Store" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 13.5q0 1.242-.475 2.332-.474 1.09-1.289 1.904-.814.815-1.904 1.29-1.09.474-2.332.474-.762 0-1.523-.2-.106.997-.557 1.858-.451.862-1.154 1.494-.704.633-1.606.99-.902.358-1.91.358-1.09 0-2.045-.416-.955-.416-1.664-1.125-.709-.709-1.125-1.664Q6 19.84 6 18.75q0-.188.018-.375.017-.188.04-.375H.997q-.41 0-.703-.293T0 17.004V6.996q0-.41.293-.703T.996 6h3.54q.14-1.277.726-2.373.586-1.096 1.488-1.904Q7.652.914 8.807.457 9.96 0 11.25 0q1.395 0 2.625.533T16.02 1.98q.914.915 1.447 2.145T18 6.75q0 .188-.012.375-.011.188-.035.375 1.242 0 2.344.469 1.101.468 1.928 1.277.826.809 1.3 1.904Q24 12.246 24 13.5zm-12.75-12q-.973 0-1.857.34-.885.34-1.577.943-.691.604-1.154 1.43Q6.2 5.039 6.06 6h4.945q.41 0 .703.293t.293.703v4.945l.21-.035q.212-.75.61-1.424.399-.673.944-1.218.545-.545 1.213-.944.668-.398 1.43-.61.093-.503.093-.96 0-1.09-.416-2.045-.416-.955-1.125-1.664-.709-.709-1.664-1.125Q12.34 1.5 11.25 1.5zM6.117 15.902q.54 0 1.06-.111.522-.111.932-.37.41-.257.662-.679.252-.422.252-1.055 0-.632-.263-1.054-.264-.422-.662-.703-.399-.282-.856-.463l-.855-.34q-.399-.158-.662-.334-.264-.176-.264-.445 0-.2.14-.323.141-.123.335-.193.193-.07.404-.094.21-.023.351-.023.598 0 1.055.152.457.153.95.457V8.543q-.282-.082-.522-.14-.24-.06-.475-.1-.234-.041-.486-.059-.252-.017-.557-.017-.515 0-1.054.117-.54.117-.979.375-.44.258-.715.68-.275.421-.275 1.03 0 .598.263.997.264.398.663.68.398.28.855.474l.856.363q.398.17.662.358.263.187.263.457 0 .222-.123.351-.123.13-.31.2-.188.07-.393.087-.205.018-.369.018-.703 0-1.248-.234-.545-.235-1.107-.621v1.875q1.195.468 2.472.468zM11.25 22.5q.773 0 1.453-.293t1.19-.803q.51-.51.808-1.195.299-.686.299-1.459 0-.668-.223-1.277-.222-.61-.62-1.096-.4-.486-.95-.826-.55-.34-1.207-.48v1.933q0 .41-.293.703t-.703.293H7.57q-.07.375-.07.75 0 .773.293 1.459t.803 1.195q.51.51 1.195.803.686.293 1.459.293zM18 18q.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752 0-.926-.352-1.746-.351-.82-.966-1.436-.616-.615-1.436-.966Q18.926 9 18 9t-1.74.357q-.815.358-1.43.973t-.973 1.43q-.357.814-.357 1.74 0 .129.006.258t.017.258q.551.27 1.02.65t.838.855q.369.475.627 1.026.258.55.387 1.148Q17.18 18 18 18Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.88 12.04q0 .45-.11.87-.1.41-.33.74-.22.33-.58.52-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55-.22-.33-.33-.75-.1-.42-.1-.86t.1-.87q.1-.43.34-.76.22-.34.59-.54.36-.2.87-.2t.86.2q.35.21.57.55.22.34.31.77.1.43.1.88zM24 12v9.38q0 .46-.33.8-.33.32-.8.32H7.13q-.46 0-.8-.33-.32-.33-.32-.8V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.5V2.55q0-.44.3-.75.3-.3.75-.3h12.9q.44 0 .75.3.3.3.3.75V10.85l1.24.72h.01q.1.07.18.18.07.12.07.25zm-6-8.25v3h3v-3zm0 4.5v3h3v-3zm0 4.5v1.83l3.05-1.83zm-5.25-9v3h3.75v-3zm0 4.5v3h3.75v-3zm0 4.5v2.03l2.41 1.5 1.34-.8v-2.73zM9 3.75V6h2l.13.01.12.04v-2.3zM5.98 15.98q.9 0 1.6-.3.7-.32 1.19-.86.48-.55.73-1.28.25-.74.25-1.61 0-.83-.25-1.55-.24-.71-.71-1.24t-1.15-.83q-.68-.3-1.55-.3-.92 0-1.64.3-.71.3-1.2.85-.5.54-.75 1.3-.25.74-.25 1.63 0 .85.26 1.56.26.72.74 1.23.48.52 1.17.81.69.3 1.56.3zM7.5 21h12.39L12 16.08V17q0 .41-.3.7-.29.3-.7.3H7.5zm15-.13v-7.24l-5.9 3.54Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m20.079 7.235 3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289l12.79-14.295ZM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058a.478.478 0 0 0-.039.039L6.916 21.197a.497.497 0 0 0-.127.333Zm8.356-19.06-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671h14.14Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 1.608 12 20.784H0Z"/></svg><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div></div>
+      <p class="certs"><b>Community:</b> Technology Chair, <a href="https://www.nfbpa-chicago.org/about" target="_blank" rel="noopener">NFBPA Chicago</a></p>
+    </div>
+  </section>
+
+  <section id="ai" class="ent">
+    <div class="wrap">
+      <h2 class="sec-title">AI experience</h2>
+      <div class="ai-row">
+        <div class="ai-group"><h3>I build with it</h3><p>AI agents write the code. I write the requirements and test every screen.</p></div><div class="ai-group"><h3>I put it in products</h3><p>It drafts reports, answers phones and turns meetings into tasks.</p></div><div class="ai-group"><h3>People stay in control</h3><p>At my agency, a person approves every message before it goes out.</p></div>
       </div>
     </div>
   </section>
@@ -633,71 +694,28 @@ footer{border-top:0}
   <section id="apps" class="ent">
     <div class="wrap">
       <div class="apps-head">
-        <h2 class="sec-title">Apps I've shipped</h2>
-        <p class="sec-lede">I build these on my own time and take each one from idea to release. All four are live on the App Store.</p>
+        <h2 class="sec-title">iPhone apps I've shipped</h2>
+        <p class="sec-lede">All four are live on the App Store.</p>
       </div>
       <div class="apps">
-        <a class="app event" href="https://apps.apple.com/us/app/event-shots-flyer-to-calendar/id6830022758" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-event.webp" alt="" width="192" height="192" loading="lazy"><h3>Event Shots</h3><p>Screenshot a flyer. It reads the date, place and price, and puts the event on your calendar.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-event-5.webp" alt="Event Shots screen" width="560" height="1215" loading="lazy"></a><a class="app ring" href="https://apps.apple.com/us/app/ringleader-meeting-alarms/id6820398709" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-ringleader.webp" alt="" width="192" height="192" loading="lazy"><h3>Ringleader</h3><p>Your meetings ring like the Clock app, even in Silent mode or a Focus.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-ring-4.webp" alt="Ringleader screen" width="560" height="1215" loading="lazy"></a><a class="app pfu" href="https://apps.apple.com/us/app/please-follow-up/id6804922107" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-please.webp" alt="" width="192" height="192" loading="lazy"><h3>Please Follow-Up</h3><p>Scan a card at an event. It drafts the follow-up and reminds you to send it.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-pfu-1.webp" alt="Please Follow-Up screen" width="560" height="1215" loading="lazy"></a><a class="app iby" href="https://apps.apple.com/us/app/iby-meals-workouts-habits/id6818655925" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-iby.webp" alt="" width="192" height="192" loading="lazy"><h3>Iby</h3><p>Meals, workouts and habits in one place. Text it what you ate and it logs it.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-iby-3.webp" alt="Iby screen" width="560" height="1215" loading="lazy"></a>
+        <a class="app event" href="https://apps.apple.com/us/app/event-shots-flyer-to-calendar/id6830022758" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-event.webp" alt="" width="192" height="192" loading="lazy"><h3>Event Shots</h3><p>Turns a flyer screenshot into a calendar event.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-event-5.webp" alt="Event Shots screen" width="560" height="1215" loading="lazy"></a><a class="app ring" href="https://apps.apple.com/us/app/ringleader-meeting-alarms/id6820398709" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-ringleader.webp" alt="" width="192" height="192" loading="lazy"><h3>Ringleader</h3><p>Turns your meetings into real iPhone alarms.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-ring-4.webp" alt="Ringleader screen" width="560" height="1215" loading="lazy"></a><a class="app pfu" href="https://apps.apple.com/us/app/please-follow-up/id6804922107" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-please.webp" alt="" width="192" height="192" loading="lazy"><h3>Please Follow-Up</h3><p>Scans a business card and drafts the follow-up.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-pfu-1.webp" alt="Please Follow-Up screen" width="560" height="1215" loading="lazy"></a><a class="app iby" href="https://apps.apple.com/us/app/iby-meals-workouts-habits/id6818655925" target="_blank" rel="noopener"><div><img class="ai-ic" src="img/icon-iby.webp" alt="" width="192" height="192" loading="lazy"><h3>Iby</h3><p>Meals, workouts and habits, with a coach you text.</p><span class="go">Open in the App Store</span></div><img class="ph" src="img/app-iby-3.webp" alt="Iby screen" width="560" height="1215" loading="lazy"></a>
       </div>
       <h3 class="sub-title more-t">Also built</h3>
       <div class="apps-more">
         
-<div><h3>Project command center</h3><p>My project management tool. Two-way Smartsheet sync, a daily schedule built from my calendar, meeting notes turned into tasks with owners and due dates, and deadline reminders.</p></div>
-<div><h3>EZ-Reader</h3><p>A reader and research clipper for iPhone and web that explains passages, defines words and quizzes you on what you highlighted.</p></div>
-<div><h3>Ledger</h3><p>Personal finance system on the Lunch Money API managing 3,200 transactions, with budgets, goals and a cash runway forecast.</p></div>
+<div><h3>Project management tool</h3><p>Turns meeting notes into assigned tasks.</p></div>
+<div><h3>EZ-Reader</h3><p>Explains what you read, then quizzes you on it.</p></div>
+<div><h3>Ledger</h3><p>Tracks my budgets, goals and cash.</p></div>
 
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <h2 class="sec-title">A bit about me</h2>
-        <p class="statement">I'm from Chicago, and I'm a problem solver at heart. I don't always know the answer right away, but I take the time to find <em>the most efficient way through</em>, then I build it.</p>
-        <p class="about-more">I've spent seven years in CRM and enterprise systems, and I love to learn. I'm constantly picking up new technology and new skills to be a better consultant and professional. I also love efficiency, which is why so many of my side projects are productivity apps.</p>
-      </div>
-      <div class="likes">
-        <div><h3>Running and workouts</h3><p>Anything that gets me moving. It's where I do my best thinking.</p></div>
-        <div><h3>Tennis</h3><p>On the court whenever I get the chance.</p></div>
-        <div><h3>Travel</h3><p>Mexico City is my favorite spot. I keep going back.</p></div>
-        <div><h3>Learning Mandarin</h3><p><span class="zh" lang="zh">&#25105;&#22312;&#23398;&#20013;&#25991;</span>, one lesson at a time.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="skills-wrap">
-    <div class="wrap skills">
-      <div>
-        <h2 class="sec-title">What I bring</h2>
-      </div>
-      <div>
-        <div class="sk-groups">
-          <div><h3>Software and integrations</h3><p>Next.js and TypeScript web apps, Postgres with Drizzle ORM, REST APIs and webhooks, Twilio voice and SMS, QuickBooks, Vercel, Cloudflare, Supabase, iOS apps and App Store Connect, automated testing, AI-assisted development with Claude</p></div>
-          <div><h3>Implementation</h3><p>Discovery and process mapping, requirements and user stories, data modeling, acceptance criteria, UAT and QA plans, rollout, training and post-go-live support, Jira, Smartsheet, Asana</p></div>
-          <div><h3>Microsoft 365</h3><p>Entra ID single sign-on and app registrations, SharePoint sites and lists, Microsoft Graph, Teams, Outlook, Power Automate, Power BI</p></div>
-          <div><h3>CRM and data</h3><p>Salesforce administration, objects, flows and permission models, CRM integrations, SQL, Postgres, reporting and dashboards</p></div>
-        </div>
-        <p class="certs"><b>Certified:</b> Salesforce Administrator, CAPM. <b>Education:</b> BS Industrial Engineering, University of Illinois at Chicago. <b>Board:</b> Technology Chair, <a href="https://www.nfbpa-chicago.org/about" target="_blank" rel="noopener">NFBPA Chicago</a>, leading its Marketing, Communication and Technology committee.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="resume" class="ent">
-    <div class="wrap resume">
-      <div>
-        <h2 class="sec-title">Resume</h2>
-        <p class="sec-lede">Two pages covering CRM delivery, implementation, Microsoft 365 and Salesforce.</p>
-        <div class="xp compact">
-          <div class="xrow"><span class="when">2022 to now</span><div><h3>CRM Project Manager</h3></div><span class="org">Technology consulting firm</span></div>
-          <div class="xrow"><span class="when">2024 to now</span><div><h3>Founder and CEO</h3></div><span class="org">VitalTouch Health Network</span></div>
-          <div class="xrow"><span class="when">2024 to now</span><div><h3>AI Consultant</h3></div><span class="org">Independent</span></div>
-          <div class="xrow"><span class="when">2020 to 2022</span><div><h3>CRM Technical Support Analyst</h3></div><span class="org">Technology consulting firm</span></div>
-          <div class="xrow"><span class="when">2019 to 2020</span><div><h3>Census Data Analyst</h3></div><span class="org">Cook County</span></div>
-        </div>
-        <div class="ctas" style="margin-top:28px"><a class="btn btn-primary" href="Ifeanyi_Ezurike_Resume.pdf" target="_blank" rel="noopener">Open the full resume</a></div>
-      </div>
-      <a class="paper" href="Ifeanyi_Ezurike_Resume.pdf" target="_blank" rel="noopener" aria-label="Open the full resume"><img src="img/resume-1.webp" alt="First page of Ifeanyi Ezurike's resume" loading="lazy" width="1224" height="1584"></a>
+  <section id="about" class="ent">
+    <div class="wrap">
+      <h2 class="sec-title">A bit about me</h2>
+      <p class="statement">I'm from Chicago, and I'm a problem solver at heart. I find <em>the most efficient way through</em>, then I build it.</p>
+      <p class="about-more">Off the clock: running, tennis, trips to Mexico City, and learning Mandarin (<span lang="zh">&#25105;&#22312;&#23398;&#20013;&#25991;</span>).</p>
     </div>
   </section>
 
@@ -741,9 +759,27 @@ try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
   }
   // spotlight on tiles
   document.querySelectorAll(".cell").forEach(function(c){c.addEventListener("pointermove",function(ev){var r=c.getBoundingClientRect();c.style.setProperty("--x",(ev.clientX-r.left)+"px");c.style.setProperty("--y",(ev.clientY-r.top)+"px")})});
+  // contents: mark the section being read, close the small-screen menu after a tap
+  var toc=[].slice.call(document.querySelectorAll(".toc a")),secs=[].slice.call(document.querySelectorAll(".hero,main > section[id]")),menu=document.querySelector(".menu");
+  function mark(id){toc.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+  mark("top");
+  var foot=document.querySelector("footer"),held=0;
+  function cur(){
+    if(Date.now()<held)return;
+    if(foot.getBoundingClientRect().top<innerHeight)return mark("contact");
+    var id="top";secs.forEach(function(x){if(x.getBoundingClientRect().top<=innerHeight*.32)id=x.id||"top"});mark(id);
+  }
+  if("IntersectionObserver" in window){
+    var spy=new IntersectionObserver(cur,{rootMargin:"-30% 0px -69% 0px"});secs.forEach(function(x){spy.observe(x)});
+    new IntersectionObserver(cur).observe(foot);
+  }
+  // a tapped link stays marked while the page scrolls to it
+  toc.forEach(function(a){a.addEventListener("click",function(){held=Date.now()+1200;mark(a.getAttribute("href").slice(1))})});
+  menu.addEventListener("click",function(e){if(e.target.closest("a"))menu.open=false});
+  document.addEventListener("click",function(e){if(!menu.contains(e.target))menu.open=false});
   if(reduce)return;
   // reveal on scroll
-  var targets=[].slice.call(document.querySelectorAll("section .sec-title, section .sec-lede, .client-tag, .bento .cell, .numbers > div, .build, .app, .apps-more > div, .sk-groups > div, .step, .paper, .ai-group, .ai .statement, .ai-stats > div, .likes > div, .about .statement, .about-more, .xrow, .contact h2, .contact .row"));
+  var targets=[].slice.call(document.querySelectorAll("section .sec-title, section .sec-lede, .job, .psr > div, .facts > div, .bento .cell, .numbers > div, .build, .app, .apps-more > div, .sk-groups > div, .step, .paper, .ai-group, #about .statement, .about-more, .xrow, .contact h2, .contact .row"));
   var groups=new Map();
   targets.forEach(function(el){var parent=el.parentElement;var i=groups.get(parent)||0;groups.set(parent,i+1);el.style.setProperty("--delay",Math.min(i,6)*0.07+"s");el.classList.add("reveal")});
   if("IntersectionObserver" in window){
